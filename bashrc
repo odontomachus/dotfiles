@@ -58,6 +58,16 @@ command -v asdf &>/dev/null && . <(asdf completion bash)
 
 export NVM_DIR="$HOME/.nvm"
 
+# change dir to worktree with fzf and git
+wt() {
+  local target
+  target=$(git worktree list | fzf --height 40% --reverse --query="$*" --select-1 --exit-0 | awk '{print $1}')
+
+  if [ -n "$target" ]; then
+    cd "$target" || return 1
+  fi
+}
+
 # Helper function to load the real NVM and completions
 _lazy_load_nvm() {
   # Unset placeholder functions to prevent infinite loops

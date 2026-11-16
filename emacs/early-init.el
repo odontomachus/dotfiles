@@ -1,3 +1,4 @@
+;  -*- lexical-binding: nil; -*-
 ;;; Early init --- Configuration for emacs.;
 
 ;;; Commentary:

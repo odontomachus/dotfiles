@@ -1,4 +1,5 @@
-;;; Init --- Configuration for emacs.;
+;  -*- lexical-binding: nil; -*-
+;;; Init --- Configuration for emacs.
 
 ;;; Commentary:
 
@@ -127,6 +128,7 @@
  '(delq nil t)
  '(eldoc-idle-delay 0.3)
  '(global-auto-revert-mode t)
+ '(go-ts-indent-offset 4 nil nil "Customized with use-package go-ts-mode")
  '(graphviz-dot-indent-width 2)
  '(lsp-file-watch-ignored-directories
    '("[/\\\\]\\.git$" "[/\\\\]\\.hg$" "[/\\\\]\\.bzr$" "[/\\\\]_darcs$"
@@ -662,7 +664,7 @@ Insert current date at point."
 (use-package consult-eglot
   :ensure t
   :after consult
-  '((python-mode python-ts-mode) . ("pylsp")))
+)
 
 (use-package breadcrumb
   :ensure t
