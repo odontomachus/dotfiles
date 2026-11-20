@@ -1,0 +1,11 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Id": "arrange-windows",
+        "Name": "Arrange Windows",
+        "Description": "Shortcut that tiles Firefox, Alacritty and Emacs on the external screen and maximizes Slack on the internal one",
+        "License": "GPL",
+        "EnabledByDefault": false
+    },
+    "X-Plasma-API": "javascript"
+}

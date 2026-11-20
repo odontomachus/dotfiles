@@ -1,0 +1,66 @@
+#+title: Dotfiles
+
+Each block can be run with =C-c C-c= or pasted into a shell. Symlinks use
+=ln -sn=, which refuses to overwrite a file that already exists: move the old
+one out of the way first.
+
+* Clone
+#+begin_src sh
+git clone git@github.com:odontomachus/dotfiles.git ~/projects/dotfiles
+#+end_src
+
+* Shell
+=~/.bashrc= and =~/.profile= keep the distribution defaults and source the
+versions from this repo.
+#+begin_src sh
+grep -qF 'dotfiles/bashrc' ~/.bashrc || echo 'source ~/projects/dotfiles/bashrc' >> ~/.bashrc
+grep -qF 'dotfiles/profile' ~/.profile || echo 'source ~/projects/dotfiles/profile' >> ~/.profile
+ln -sn ~/projects/dotfiles/inputrc ~/.inputrc
+#+end_src
+
+* Scripts
+=profile= puts =~/bin= on the =PATH=.
+#+begin_src sh
+mkdir -p ~/bin
+for script in ~/projects/dotfiles/bin/*; do
+    ln -sn "$script" ~/bin/
+done
+ln -sn ~/projects/dotfiles/upgrade-firefox.bin ~/bin/upgrade-firefox
+#+end_src
+
+* Emacs
+#+begin_src sh
+ln -sn ~/projects/dotfiles/emacs ~/.emacs.d
+#+end_src
+
+* tmux
+#+begin_src sh
+ln -sn ~/projects/dotfiles/tmux.conf ~/.tmux.conf
+#+end_src
+
+* Mutt
+#+begin_src sh
+mkdir -p ~/.mutt
+ln -sn ~/projects/dotfiles/muttrc ~/.muttrc
+ln -sn ~/projects/dotfiles/gpg.rc ~/.mutt/gpg.rc
+#+end_src
+
+* GTK 2
+#+begin_src sh
+ln -sn ~/projects/dotfiles/gtkrc-2.0 ~/.gtkrc-2.0
+#+end_src
+
+* KWin scripts
+** Arrange windows
+=Super+1= tiles Firefox (top-right quarter), Alacritty (bottom half) and Emacs
+(right half) on the external screen, and maximizes Slack on the laptop screen.
+The shortcut can be changed under System Settings → Keyboard → Shortcuts → KWin.
+
+KWin only reads the script when it is enabled, so reload it after editing:
+#+begin_src bash
+kpackagetool6 --type=KWin/Script --upgrade ~/projects/dotfiles/firefox-to-external-screen/kwin/arrange-windows
+kwriteconfig6 --file kwinrc --group Plugins --key arrange-windowsEnabled false
+qdbus org.kde.KWin /KWin reconfigure
+kwriteconfig6 --file kwinrc --group Plugins --key arrange-windowsEnabled true
+qdbus org.kde.KWin /KWin reconfigure
+#+end_src
